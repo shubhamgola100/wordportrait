@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff6f3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Saath">
+<title>Saath — Pyaar se bani tasveer</title>
+<style>
+  :root{--ink:#402a31;--muted:#80686d;--rose:#bd5268;--pink:#f4c7cb;--cream:#fff8f5}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:radial-gradient(circle at 12% 8%,#ffe4e5 0,transparent 30%),radial-gradient(circle at 90% 90%,#f5ccd2 0,transparent 34%),#fff9f6;color:var(--ink);font-family:Inter,Segoe UI,system-ui,sans-serif}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E")}
+  main{width:min(1180px,calc(100% - 32px));margin:auto;padding:28px 0 48px}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:.06em}
+  .brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#b84961;color:white;box-shadow:0 8px 24px #c45e7338}
+  .tag{font-size:.76rem;text-transform:uppercase;letter-spacing:.16em;color:var(--muted)}
+  .hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(320px,1.1fr);gap:clamp(28px,6vw,72px);align-items:center}
+  .copy{padding:18px 0}
+  .eyebrow{display:inline-flex;gap:8px;align-items:center;color:#a63f55;font-size:.75rem;font-weight:750;text-transform:uppercase;letter-spacing:.16em}
+  .eyebrow::before{content:"";width:34px;height:1px;background:#d48895}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(3rem,6vw,5.8rem);font-weight:400;line-height:.94;letter-spacing:-.045em;margin:18px 0 22px}
+  h1 em{color:#b84961;font-weight:400}
+  .lead{max-width:560px;color:var(--muted);font-size:clamp(1rem,1.6vw,1.15rem);line-height:1.75;margin:0 0 28px}
+  .steps{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+  .step{display:flex;align-items:center;gap:8px;font-size:.82rem;color:#725c61}
+  .step b{display:grid;place-items:center;width:24px;height:24px;border:1px solid #deb2ba;border-radius:50%;font-size:.72rem;color:#b84961}
+  .bar{display:flex;flex-wrap:wrap;gap:10px}
+  button,label.upload{font:inherit;border:0;padding:13px 18px;border-radius:999px;cursor:pointer;transition:.2s ease}
+  label.upload{display:inline-flex;align-items:center;gap:9px;background:#b84961;color:white;font-weight:700;box-shadow:0 12px 28px #b8496138}
+  label.upload:hover,button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.04)}
+  button{background:white;color:#704d55;border:1px solid #ead8da}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  input[type=file]{position:absolute;opacity:0;width:1px}
+  audio{display:block;width:min(100%,520px);height:40px;margin-top:14px}
+  audio[hidden]{display:none}
+  label:focus-within,button:focus-visible{outline:3px solid #f0a7b4;outline-offset:3px}
+  #msg{min-height:1.5em;color:#8a7075;font-size:.84rem;margin:16px 0 0}
+  .stage-wrap{position:relative}
+  .stage-wrap::before{content:"";position:absolute;width:80%;height:70%;right:-8%;top:-8%;border-radius:50%;background:#f3bcc5;filter:blur(55px);opacity:.55}
+  .stage{position:relative;overflow:hidden;aspect-ratio:3/4;border-radius:30px;padding:10px;background:rgba(255,255,255,.6);box-shadow:0 30px 80px #70414c2b;backdrop-filter:blur(12px)}
+  canvas,video{display:block;width:100%;height:100%;object-fit:contain;background:#160d10;border-radius:22px}
+  canvas{touch-action:none;cursor:grab}
+  video{border-radius:22px}
+  .stage canvas[hidden],.stage video[hidden]{display:none}
+  .stage-note{position:absolute;left:26px;bottom:26px;padding:9px 13px;border-radius:999px;background:#fff9f5d9;color:#74545b;font-size:.72rem;backdrop-filter:blur(8px)}
+  @media(max-width:780px){main{padding-top:18px}.tag{display:none}.hero{grid-template-columns:1fr}.copy{text-align:center}.lead{margin-inline:auto}.eyebrow{justify-content:center}.steps,.bar{justify-content:center}.stage-wrap{width:min(520px,100%);margin:auto}.stage{border-radius:24px}h1{font-size:clamp(3.2rem,15vw,5rem)}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><span class="brand-mark">♥</span> SAATH</div>
+    <span class="tag">A little love, in every word</span>
+  </header>
+  <section class="hero">
+    <div class="copy">
+      <span class="eyebrow">Made with love</span>
+      <h1>Har lafz se<br><em>bani tum.</em></h1>
+      <p class="lead">Apni favourite photos ya MP4 chuno. Har pyaar bhara lafz milkar ek khoobsurat memory banega — sirf tumhare liye.</p>
+      <div class="steps" aria-label="How it works">
+        <span class="step"><b>1</b> Photo chuno</span>
+        <span class="step"><b>2</b> Magic dekho</span>
+        <span class="step"><b>3</b> Memory save karo</span>
+      </div>
+      <div class="bar">
+        <label id="fileLabel" class="upload" for="file">♡ &nbsp; Photos / MP4 upload karo</label>
+        <input id="file" type="file" accept="image/*,video/mp4" multiple>
+        <button id="replay" disabled>↻ Replay</button>
+        <button id="tone" disabled>Original colors</button>
+        <button id="rec" disabled>Save video</button>
+      </div>
+      <audio id="music" src="I-love-you.mp3" loop preload="auto" hidden aria-label="I love you music"></audio>
+      <p id="msg" role="status">Saaf chehre wali, achhi roshni wali photo sabse sundar dikhti hai.</p>
+    </div>
+    <div class="stage-wrap">
+      <div class="stage">
+        <canvas id="c" width="900" height="1200" aria-label="Words forming your photo in 3D"></canvas>
+        <video id="mediaVideo" controls autoplay loop muted playsinline hidden aria-label="Uploaded MP4 preview"></video>
+        <span id="stageNote" class="stage-note">Move your cursor to explore</span>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+const LOVE = ["I love you","मैं तुमसे प्यार करता हूँ","Te amo","Je t’aime","Ich liebe dich","Ti amo","Eu te amo","Я тебя люблю","我爱你","愛してる","사랑해","أحبك","Ik hou van jou","Jag älskar dig","Jeg elsker dig","Rakastan sinua","Ég elska þig","Kocham cię","Miluji tě","Ľúbim ťa","Szeretlek","Te iubesc","Обичам те","Volim te","Ljubim te","Те сакам","Te dua","Σ’ αγαπώ","Seni seviyorum","Mən səni sevirəm","Я тебе кохаю","Я цябе кахаю","Es tevi mīlu","Aš tave myliu","Ma armastan sind","T’estimo","Maite zaitut","Caru ti","Is breá liom tú","Inħobbok","Ek is lief vir jou","Nakupenda","Ina sonki","Ngiyakuthanda","Aku cinta kamu","Mahal kita","Anh yêu em","ฉันรักคุณ","אני אוהב אותך","دوستت دارم","میں تم سے محبت کرتا ہوں","আমি তোমাকে ভালোবাসি","நான் உன்னை காதலிக்கிறேன்","నేను నిన్ను ప్రేమిస్తున్నాను","ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ","ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു","હું તને પ્રેમ કરું છું","ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ","म तिमीलाई माया गर्छु","Aloha wau iā ʻoe"];
+const $ = id => document.getElementById(id);
+const cv = $('c'), gl = cv.getContext('webgl2', {preserveDrawingBuffer:true});
+const music = $('music');
+let musicContext = null, musicSource = null, musicDestination = null;
+
+const playMusic = () => {
+  if (!music.src) return;
+  if (music.readyState < 2) music.load();
+  music.volume = .85;
+  music.muted = true;
+  const playPromise = music.play();
+  const onSuccess = () => {
+    music.muted = false;
+  };
+  const onError = () => {
+    music.muted = false;
+    $('msg').textContent = 'Music start nahi hua — page par ek baar tap karo.';
+    const retry = () => {
+      music.muted = true;
+      const retryPromise = music.play();
+      if (retryPromise && retryPromise.then) {
+        retryPromise.then(onSuccess).catch(onError);
+      } else {
+        onSuccess();
+      }
+    };
+    document.addEventListener('pointerdown',retry,{once:true});
+    document.addEventListener('keydown',retry,{once:true});
+  };
+  if (playPromise && playPromise.then) playPromise.then(onSuccess).catch(onError);
+  else onSuccess();
+};
+
+$('fileLabel').addEventListener('pointerdown',playMusic);
+$('fileLabel').addEventListener('click',playMusic);
+
+const ensureMusicCapture = async () => {
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass || !window.MediaStream) return null;
+  if (!musicContext) {
+    musicContext = new AudioContextClass();
+    musicDestination = musicContext.createMediaStreamDestination();
+    musicSource = musicContext.createMediaElementSource(music);
+    musicSource.connect(musicContext.destination);
+    musicSource.connect(musicDestination);
+  }
+  if (musicContext.state === 'suspended') await musicContext.resume();
+  return musicDestination.stream;
+};
+
+if (!gl) {
+  const ctx = cv.getContext('2d'), mediaVideo = $('mediaVideo');
+  let photos = [], photoIndex = 0, sepia = false, slideTimer = null, videoUrl = null;
+  const render = () => {
+    const photo = photos[photoIndex];
+    if (!photo) return;
+    const scale = Math.min(1, 2560 / Math.max(photo.width,photo.height));
+    cv.width = Math.round(photo.width*scale); cv.height = Math.round(photo.height*scale);
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.filter = sepia ? 'sepia(1)' : 'none';
+    ctx.drawImage(photo,0,0,cv.width,cv.height);
+    ctx.filter = 'none';
+  };
+  const startSlideshow = () => {
+    clearInterval(slideTimer);
+    if (photos.length > 1) slideTimer = setInterval(() => {
+      photoIndex = (photoIndex+1)%photos.length;
+      render();
+    },4000);
+  };
+  $('file').onchange = async ev => {
+    const files = Array.from(ev.target.files);
+    if (!files.length) return;
+    clearInterval(slideTimer);
+    const mp4 = files.find(f => f.type === 'video/mp4' || /\.mp4$/i.test(f.name));
+    if (mp4) {
+      if (videoUrl) URL.revokeObjectURL(videoUrl);
+      videoUrl = URL.createObjectURL(mp4);
+      mediaVideo.src = videoUrl;
+      mediaVideo.hidden = false; cv.hidden = true;
+      mediaVideo.load();
+      mediaVideo.play().catch(() => {
+        $('msg').textContent = 'MP4 ready hai — play button dabao.';
+      });
+      $('stageNote').textContent = 'MP4 preview • controls use karo';
+      $('msg').textContent = 'MP4 upload ho gaya.';
+      $('replay').disabled = false; $('tone').disabled = true; $('rec').disabled = true;
+      ev.target.value = '';
+      return;
+    }
+    const imageFiles = files.filter(f => f.type.startsWith('image/'));
+    playMusic();
+    const loaded = await Promise.all(imageFiles.map(async f => {
+      let url = null;
+      try {
+        url = URL.createObjectURL(f);
+        const img = new Image();
+        img.src = url;
+        if (typeof img.decode === 'function') await img.decode();
+        else await new Promise((resolve,reject) => {
+          img.onload = resolve; img.onerror = reject;
+        });
+        return {img};
+      } catch {
+        return {error:true};
+      } finally {
+        if (url) URL.revokeObjectURL(url);
+      }
+    }));
+    photos = loaded.filter(r => r.img).map(r => r.img);
+    photoIndex = 0;
+    if (!photos.length) {
+      $('msg').textContent = 'Photo khul nahi payi. JPG ya PNG chuno.';
+      return;
+    }
+    if (videoUrl) {
+      URL.revokeObjectURL(videoUrl);
+      videoUrl = null;
+    }
+    mediaVideo.pause(); mediaVideo.hidden = true; cv.hidden = false;
+    render(); startSlideshow();
+    ev.target.value = '';
+    $('replay').disabled = false; $('tone').disabled = false;
+    $('stageNote').textContent = photos.length > 1 ? 'Photo slideshow • 4 sec per photo' : 'Photo preview';
+    $('msg').textContent = photos.length > 1
+      ? `${photos.length} photos ka slideshow ready hai.`
+      : '3D support nahi hai, lekin photo beautifully open ho jayegi.';
+  };
+  $('replay').onclick = () => {
+    if (!mediaVideo.hidden) {
+      mediaVideo.currentTime = 0;
+      mediaVideo.play().catch(() => {
+        $('msg').textContent = 'MP4 ready hai — play button dabao.';
+      });
+    } else {
+      photoIndex = 0; render(); startSlideshow();
+    }
+  };
+  $('tone').onclick = () => {
+    sepia = !sepia; render();
+    $('tone').textContent = sepia ? 'Original colors' : 'Sepia tone';
+  };
+  $('msg').textContent = 'Older browser mode: photo simple, beautiful preview mein dikhegi.';
+  return;
+}
+
+let W = 1536, H = 2048, A = .75, HW = 80;
+const GX = 150, GY = 200;
+const make = (w,h) => Object.assign(document.createElement('canvas'), {width:w, height:h});
+
+// 1) Shabdon ki deewar: beech mein ek "I love you", baaki 60 bhashayein
+function makeWords(){
+const words = make(W,H), w2 = words.getContext('2d');
+w2.fillStyle = '#000'; w2.fillRect(0,0,W,H);
+w2.fillStyle = '#fff'; w2.font = '600 17px system-ui,sans-serif'; w2.textBaseline = 'middle';
+HW = w2.measureText('I love you').width;
+let n = 1;
+for (let row=-Math.ceil(H/38); row<=Math.ceil(H/38); row++) {
+  const y = H/2 + row*19;
+  let x = row ? -((row*67)%150+150) : W/2 + HW/2 + 8;
+  const next = () => LOVE[Math.abs(n*7 + row) % LOVE.length];
+  while (x < W) { const t = next(); w2.fillText(t,x,y); x += w2.measureText(t).width+8; n++; }
+  if (!row) { // beech wali line: left side bhi bharo
+    let r = W/2 - HW/2 - 8;
+    while (r > 0) { const t = next(); r -= w2.measureText(t).width; w2.fillText(t,r,y); r -= 8; n++; }
+    w2.fillText('I love you', W/2-HW/2, y);
+  }
+}
+return words;
+}
+
+// 2) WebGL: photo ki roshni se 3D ubhaar
+const VS = `#version 300 es
+in vec2 uv; in float d; uniform float Z, e, rx, ry, rz, A, pop; out vec2 v;
+void main(){
+  v = uv;
+  vec3 p = vec3((uv.x-.5)*2.*A, 1.-uv.y*2., d*.5*pop);
+  float a=cos(ry), b=sin(ry), c=cos(rx), s=sin(rx);
+  p = vec3(a*p.x+b*p.z, p.y, a*p.z-b*p.x);
+  p = vec3(p.x, c*p.y-s*p.z, s*p.y+c*p.z);
+  float k=cos(rz), m=sin(rz);
+  p.xy = mat2(k,m,-m,k)*p.xy;
+  float w = (3.-p.z)/3.;
+  gl_Position = vec4(p.x/A*Z, p.y*Z, -p.z*.3*w, w);
+}`;
+const FS = `#version 300 es
+precision highp float;
+in vec2 v; uniform sampler2D T, P; uniform float e, type, color, hw, hh, A, time, plain;
+float heart(vec2 q){ q.x=abs(q.x); q.y-=sqrt(q.x)*.7; return 1.-smoothstep(.8,1.,length(q)); }
+out vec4 o;
+void main(){
+  float m = texture(T,v).r;
+  vec3 ph = texture(P,v).rgb;
+  float l = dot(ph, vec3(.3,.59,.11));
+  vec3 sepia = pow(vec3(l), vec3(.85,1.05,1.25));
+  vec3 art = mix(sepia, ph, color) * (.3 + 1.25*m);
+  vec3 cream = vec3(.96,.88,.78)*m;
+  vec2 c = (v-.5)*vec2(2.*A,2.);
+  float dist = length(c), front = e*(length(vec2(A,1.))+.3);
+  vec3 col = mix(cream, art, 1.-smoothstep(front-.3, front, dist));
+  col += vec3(1.,.65,.35)*m*exp(-pow((dist-front+.15)*11.,2.))*step(.001,e)*(1.-step(.999,e));
+  float done = smoothstep(.96,1.,e);
+  float sweep = fract(time*.18)*3.-1.;
+  col += vec3(1.,.85,.6)*(.15+m)*exp(-pow((v.x+v.y*.5-sweep)*9.,2.))*.3*done;
+  float d = (v.x+v.y)*.5, edge = plain*1.2-.1;
+  col = mix(col, ph, 1.-smoothstep(edge-.08, edge+.08, d));
+  col += vec3(1.,.8,.5)*exp(-pow((d-edge)*24.,2.))*.7*sin(plain*3.14159);
+  for (int i=0;i<14;i++){
+    float f=float(i), life=fract(time*(.05+.004*f)+f*.37);
+    vec2 pos=vec2(fract(f*.618)+sin(time+f)*.02, 1.05-life*1.1);
+    vec2 q=(v-pos)*vec2(A,-1.)/(.009+.001*mod(f,5.));
+    col = mix(col, vec3(1.,.45,.5), heart(q)*done*sin(life*3.14)*.8);
+  }
+  float x = (v.x-.5)/hw + .5;
+  bool hero = abs(v.y-.5) < hh && x >= 0. && x <= type;
+  if (type < 1.5) {
+    col = hero ? cream : vec3(0);
+    if (abs(v.y-.5) < hh && x > type+.01 && x < type+.035 && fract(time*2.) < .6) col = vec3(1.,.75,.5);
+  }
+  o = vec4(col + vec3(.04,.024,.016), 1);
+}`;
+const prog = gl.createProgram();
+for (const [kind,src] of [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]) {
+  const s = gl.createShader(kind); gl.shaderSource(s,src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
+  gl.attachShader(prog,s);
+}
+gl.linkProgram(prog); gl.useProgram(prog);
+const U = k => gl.getUniformLocation(prog,k);
+
+function attr(name, data, size) {
+  const b = gl.createBuffer(), a = gl.getAttribLocation(prog,name);
+  gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);
+  gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a,size,gl.FLOAT,false,0,0);
+  return b;
+}
+const uvs = [], idx = [];
+for (let y=0;y<=GY;y++) for (let x=0;x<=GX;x++) {
+  uvs.push(x/GX, y/GY);
+  if (x<GX && y<GY) { const i=y*(GX+1)+x; idx.push(i,i+GX+1,i+1, i+1,i+GX+1,i+GX+2); }
+}
+attr('uv', new Float32Array(uvs), 2);
+const depth = new Float32Array((GX+1)*(GY+1)), depthBuf = attr('d', depth, 1);
+gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+
+const tex = [];
+function texture(unit, src) {
+  gl.activeTexture(gl.TEXTURE0+unit);
+  gl.deleteTexture(tex[unit] || null);
+  gl.bindTexture(gl.TEXTURE_2D, tex[unit] = gl.createTexture());
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
+}
+gl.uniform1i(U('T'),0); gl.uniform1i(U('P'),1);
+gl.enable(gl.DEPTH_TEST);
+
+const mc = make(1,1).getContext('2d'); mc.font = '600 17px system-ui,sans-serif';
+const letters = Array.from({length:11}, (_,i) => mc.measureText('I love you'.slice(0,i)).width / mc.measureText('I love you').width);
+
+// 3) Photo / MP4 load karna
+let start = 0, color = 0, ready = false, px = 0, py = 0, recorder = null;
+let mediaFrames = [], activeFrame = -1, videoUrl = null;
+const mediaVideo = $('mediaVideo');
+
+const loadImage = async file => {
+  const url = URL.createObjectURL(file), img = new Image();
+  img.src = url;
+  try {
+    if (typeof img.decode === 'function') await img.decode();
+    else await new Promise((resolve,reject) => {
+      img.onload = resolve; img.onerror = reject;
+    });
+    return img;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+};
+
+const preparePhoto = img => {
+  const long = Math.max(img.width,img.height);
+  const q = Math.min(2560, Math.max(1200,long))/long;
+  const cvWidth = Math.round(img.width*q), cvHeight = Math.round(img.height*q);
+  const frameA = img.width/img.height;
+  const frameW = Math.round(frameA >= 1 ? 2048 : 2048*frameA);
+  const frameH = Math.round(frameA >= 1 ? 2048/frameA : 2048);
+  const photo = make(frameW,frameH), p = photo.getContext('2d');
+  p.drawImage(img,0,0,frameW,frameH);
+
+  const small = make(30,40), soft = make(GX+1,GY+1);
+  small.getContext('2d').drawImage(photo,0,0,30,40);
+  const sc = soft.getContext('2d'); sc.drawImage(small,0,0,GX+1,GY+1);
+  const px4 = sc.getImageData(0,0,GX+1,GY+1).data;
+  const frameDepth = new Float32Array((GX+1)*(GY+1));
+  frameDepth.forEach((_,i) => {
+    const x = (i%(GX+1))/GX-.5, y = Math.floor(i/(GX+1))/GY-.45;
+    const dome = Math.max(0,1-(x*x*5+y*y*3));
+    frameDepth[i] = dome*.6+px4[i*4]/255*.4*(.3+dome);
+  });
+  return {cvWidth,cvHeight,a:frameA,w:frameW,h:frameH,photo,depth:frameDepth};
+};
+
+const applyFrame = index => {
+  const frame = mediaFrames[index];
+  cv.width = frame.cvWidth; cv.height = frame.cvHeight;
+  A = frame.a; W = frame.w; H = frame.h;
+  texture(0,makeWords());
+  gl.uniform1f(U('hw'),HW/W); gl.uniform1f(U('hh'),9.5/H); gl.uniform1f(U('A'),A);
+  texture(1,frame.photo);
+  gl.bindBuffer(gl.ARRAY_BUFFER,depthBuf); gl.bufferSubData(gl.ARRAY_BUFFER,0,frame.depth);
+  activeFrame = index;
+};
+
+$('file').onchange = async ev => {
+  const files = Array.from(ev.target.files);
+  if (!files.length) return;
+  const mp4 = files.find(f => f.type === 'video/mp4' || /\.mp4$/i.test(f.name));
+  if (mp4) {
+    ready = false;
+    if (videoUrl) URL.revokeObjectURL(videoUrl);
+    videoUrl = URL.createObjectURL(mp4);
+    mediaVideo.src = videoUrl; mediaVideo.hidden = false; cv.hidden = true;
+    mediaVideo.load();
+    mediaVideo.play().catch(() => {
+      $('msg').textContent = 'MP4 ready hai — play button dabao.';
+    });
+    $('stageNote').textContent = 'MP4 preview • controls use karo';
+    $('msg').textContent = 'MP4 upload ho gaya.';
+    $('replay').disabled = false; $('tone').disabled = true; $('rec').disabled = true;
+    ev.target.value = '';
+    return;
+  }
+
+  const imageFiles = files.filter(f => f.type.startsWith('image/'));
+  playMusic();
+  const loaded = await Promise.all(imageFiles.map(async f => {
+    try {
+      return {frame:preparePhoto(await loadImage(f))};
+    } catch {
+      return {error:true};
+    }
+  }));
+  const valid = loaded.filter(r => r.frame).map(r => r.frame);
+  const failed = loaded.length-valid.length;
+  if (!valid.length) {
+    $('msg').textContent = 'Photo khul nahi payi. JPG ya PNG chuno.';
+    return;
+  }
+  if (videoUrl) {
+    URL.revokeObjectURL(videoUrl);
+    videoUrl = null;
+  }
+  mediaFrames = valid;
+  mediaVideo.pause(); mediaVideo.hidden = true; cv.hidden = false;
+  activeFrame = -1; ready = true; start = performance.now();
+  for (const id of ['replay','tone','rec']) $(id).disabled = false;
+  $('stageNote').textContent = mediaFrames.length > 1 ? 'Photo slideshow • 4 sec per photo' : 'Move your cursor to explore';
+  $('msg').textContent = failed
+    ? `${valid.length} photos ready; ${failed} photo load nahi hui.`
+    : mediaFrames.length > 1 ? `${mediaFrames.length} photos ka slideshow ready hai.` : 'Photo ready hai.';
+  ev.target.value = '';
+};
+
+// 4) Animation: typing → camera peeche → 3D tasveer
+const TYPE = 2000, HOLD = 700, ZOOM = 9000;
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (!ready) return;
+  const t = now - start;
+  const nextFrame = mediaFrames.length > 1
+    ? Math.min(mediaFrames.length-1,Math.floor(t/4000))
+    : 0;
+  if (activeFrame !== nextFrame) applyFrame(nextFrame);
+  const k = Math.min(1, Math.max(0, (t-TYPE-HOLD)/ZOOM));
+  const e = k*k*k*(k*(k*6-15)+10);
+  const zs = .7*W/HW;
+  const n = Math.min(10, Math.floor(t/TYPE*10));
+  const type = t < TYPE+HOLD ? Math.max(0, letters[n]) : 2;
+  const q = Math.min(1, Math.max(0, (t-TYPE-HOLD-ZOOM-1800)/2800));
+  const plain = q*q*(3-2*q), tilt = e*(1-plain);
+  gl.viewport(0,0,cv.width,cv.height);
+  gl.clearColor(.04,.024,.016,1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniform1f(U('Z'), Math.pow(zs,1-e) * (1+.08*tilt));
+  gl.uniform1f(U('plain'), plain);
+  gl.uniform1f(U('pop'), tilt);
+  gl.uniform1f(U('rz'), Math.sin(e*Math.PI)*.22);
+  gl.uniform1f(U('time'), now/1000 % 1000);
+  gl.uniform1f(U('e'), e);
+  gl.uniform1f(U('type'), type);
+  gl.uniform1f(U('color'), color);
+  gl.uniform1f(U('ry'), tilt*(Math.sin(now/1700)*.2 + px));
+  gl.uniform1f(U('rx'), tilt*(Math.sin(now/2300)*.06 + py));
+  gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+  if (recorder && t > TYPE+HOLD+ZOOM+7000) recorder.stop();
+}
+requestAnimationFrame(frame);
+
+cv.onpointermove = ev => {
+  const r = cv.getBoundingClientRect();
+  px = ((ev.clientX-r.left)/r.width-.5)*.6;
+  py = ((ev.clientY-r.top)/r.height-.5)*.4;
+};
+cv.onpointerleave = () => px = py = 0;
+$('replay').onclick = () => {
+  if (!mediaVideo.hidden) {
+    mediaVideo.currentTime = 0;
+    mediaVideo.play().catch(() => {
+      $('msg').textContent = 'MP4 ready hai — play button dabao.';
+    });
+  } else {
+    activeFrame = -1;
+    start = performance.now();
+  }
+};
+$('tone').onclick = () => { color = 1-color; $('tone').textContent = color ? 'Sepia tone' : 'Original colors'; };
+$('rec').onclick = async () => {
+  if (!window.MediaRecorder || !cv.captureStream) { $('msg').textContent = 'Is browser mein recording nahi hoti. Screen recording use karo.'; return; }
+  const chunks = [];
+  let stream = cv.captureStream(30), musicAdded = false;
+  if (music.src) {
+    music.currentTime = 0;
+    const playPromise = music.play();
+    try {
+      const audioStream = await ensureMusicCapture();
+      if (audioStream) {
+        stream = new MediaStream([...stream.getVideoTracks(),...audioStream.getAudioTracks()]);
+        musicAdded = true;
+      }
+    } catch {
+      $('msg').textContent = 'Music recording support nahi hai — video bina music save hoga.';
+    }
+    if (playPromise && playPromise.catch) playPromise.catch(() => {
+      $('msg').textContent = 'Music play nahi hua — video bina music save hoga.';
+    });
+  }
+  const mp4Supported = MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported('video/mp4');
+  const options = mp4Supported
+    ? {mimeType:'video/mp4',videoBitsPerSecond:12e6}
+    : {videoBitsPerSecond:12e6};
+  let rec;
+  try {
+    rec = new MediaRecorder(stream, options);
+  } catch {
+    $('msg').textContent = 'Is browser mein ye video format record nahi hota.';
+    return;
+  }
+  rec.ondataavailable = ev => chunks.push(ev.data);
+  rec.onstop = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));
+    a.download = 'pyaar.' + (rec.mimeType.includes('mp4') ? 'mp4' : 'webm'); a.click();
+    if (musicAdded) music.pause();
+    recorder = null; $('rec').disabled = false; $('msg').textContent = 'Video save ho gaya.';
+  };
+  recorder = rec; start = performance.now(); rec.start();
+  $('rec').disabled = true; $('msg').textContent = 'Record ho raha hai, about 19 seconds…';
+};
+})();
+</script>
+</body>
+</html>
