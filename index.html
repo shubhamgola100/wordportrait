@@ -6,41 +6,118 @@
 <meta name="theme-color" content="#fff6f3">
 <title>Sunny</title>
 <style>
-  :root{--ink:#402a31;--muted:#80686d;--rose:#b84961}
+  :root{--ink:#402a31;--muted:#80686d;--rose:#b84961;--rose-dark:#95374d;--blush:#f8dde2}
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 10%,#ffe1e5,transparent 34%),radial-gradient(circle at 90% 85%,#f3c4cd,transparent 36%),#fff9f6;color:var(--ink);font-family:Inter,Segoe UI,system-ui,sans-serif}
-  main{width:min(620px,100%);padding:clamp(28px,7vw,58px);text-align:center;border:1px solid #f0dde0;border-radius:34px;background:#ffffffbf;box-shadow:0 30px 90px #70414c24;backdrop-filter:blur(14px)}
-  .heart{display:grid;place-items:center;width:58px;height:58px;margin:auto;border-radius:50%;background:var(--rose);color:#fff;font-size:1.55rem;box-shadow:0 12px 34px #b8496138}
-  h1{font:400 clamp(2.4rem,8vw,4.2rem)/1 Georgia,serif;letter-spacing:-.04em;margin:22px 0 14px}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;overflow-x:hidden;background:radial-gradient(circle at 12% 8%,#ffe1e5 0,transparent 30%),radial-gradient(circle at 92% 88%,#f1bec8 0,transparent 34%),#fff9f6;color:var(--ink);font-family:Inter,Segoe UI,system-ui,sans-serif}
+  body::before,body::after{content:"";position:fixed;border-radius:50%;pointer-events:none;filter:blur(2px)}
+  body::before{width:180px;height:180px;left:-70px;top:16%;background:#f7cbd2;opacity:.55}
+  body::after{width:240px;height:240px;right:-110px;bottom:5%;background:#f5ccd3;opacity:.45}
+  main{position:relative;width:min(700px,100%);padding:clamp(30px,7vw,64px);text-align:center;border:1px solid #efdae0;border-radius:38px;background:#ffffffd9;box-shadow:0 35px 100px #70414c2b;backdrop-filter:blur(18px)}
+  .brand{display:inline-flex;align-items:center;gap:9px;margin-bottom:18px;color:#9d4658;font-size:.72rem;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
+  .brand::before,.brand::after{content:"";width:28px;height:1px;background:#daa5af}
+  .heart{display:grid;place-items:center;width:66px;height:66px;margin:auto;border-radius:50%;background:linear-gradient(145deg,#d96378,var(--rose-dark));color:#fff;font-size:1.7rem;box-shadow:0 15px 38px #b8496145;animation:pulse 2.8s ease-in-out infinite}
+  @keyframes pulse{50%{transform:scale(1.07);box-shadow:0 18px 46px #b8496158}}
+  h1{font:400 clamp(2.7rem,9vw,4.8rem)/.95 Georgia,"Times New Roman",serif;letter-spacing:-.055em;margin:22px 0 16px}
   h1 em{color:var(--rose);font-style:italic}
-  p{max-width:480px;margin:0 auto 28px;color:var(--muted);line-height:1.7}
+  .intro{max-width:525px;margin:0 auto 28px;color:var(--muted);font-size:clamp(.94rem,2vw,1.06rem);line-height:1.75}
   input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
-  .upload,.show{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:15px 22px;font:700 1rem inherit;cursor:pointer;transition:.2s}
-  .upload{background:var(--rose);color:#fff;box-shadow:0 12px 28px #b8496138}
-  .show{margin-left:8px;background:#fff;color:#704d55;border:1px solid #ead8da}
-  .upload:hover,.show:hover{transform:translateY(-2px)}
-  .upload:focus-within,.show:focus-visible{outline:3px solid #f0a7b4;outline-offset:3px}
-  #status{min-height:1.5em;margin-top:22px;font-size:.88rem;color:#8a7075}
-  @media(max-width:520px){main{padding:30px 20px}.show{margin:10px 0 0}.upload,.show{width:100%}}
+  .dropzone{display:grid;place-items:center;min-height:190px;padding:24px;border:1.5px dashed #ddaab5;border-radius:28px;background:linear-gradient(145deg,#fffafa,#fff5f6);cursor:pointer;transition:.25s}
+  .dropzone:hover,.dropzone.dragging{border-color:var(--rose);background:#fff0f2;transform:translateY(-2px)}
+  .dropzone-icon{display:grid;place-items:center;width:52px;height:52px;margin-bottom:12px;border-radius:18px;background:#f7dce1;color:var(--rose);font-size:1.35rem}
+  .dropzone strong{font-size:1rem}
+  .dropzone span{display:block;margin-top:7px;color:#91777c;font-size:.78rem}
+  .preview{display:none;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:10px;margin-top:16px}
+  .preview.active{display:grid}
+  .preview-item{position:relative;overflow:hidden;aspect-ratio:1;border-radius:16px;background:#f4dce1}
+  .preview-item img{width:100%;height:100%;object-fit:cover}
+  .preview-item.video{display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#bd5268,#723244);font-size:1.7rem}
+  .preview-count{position:absolute;right:6px;bottom:6px;padding:3px 7px;border-radius:999px;background:#402a31bd;color:#fff;font-size:.68rem}
+  .actions{display:flex;gap:10px;justify-content:center;margin-top:24px}
+  .show{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:15px 24px;font:700 1rem inherit;cursor:pointer;transition:.2s;background:linear-gradient(135deg,#c95870,var(--rose-dark));color:#fff;box-shadow:0 14px 32px #b8496138}
+  .show:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 18px 38px #b8496152}
+  .show:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+  .show:focus-visible,.dropzone:focus-visible{outline:3px solid #f0a7b4;outline-offset:3px}
+  #status{min-height:1.5em;margin:18px 0 0;font-size:.84rem;color:#8a7075}
+  .note{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:14px;color:#9b8589;font-size:.72rem}
+  @media(max-width:520px){body{padding:14px}main{padding:32px 20px;border-radius:28px}.actions{width:100%}.show{width:100%}.dropzone{min-height:170px}}
 </style>
 </head>
 <body>
 <main>
+  <div class="brand">A little love story</div>
   <span class="heart">♥</span>
-  <h1>Apni memory<br><em>chuno.</em></h1>
-  <p>Upload photos or videos. Get a romantic 3D love story with music.</p>
-  <label class="upload" for="file">♡ &nbsp; Photos</label>
+  <h1>Make every moment<br><em>beautiful.</em></h1>
+  <p class="intro">Choose your favourite photos and create a romantic 3D love story — every word filled with love, every frame with memories.</p>
+  <label class="dropzone" for="file" tabindex="0">
+    <span class="dropzone-icon">♡</span>
+    <strong>Choose photos or an MP4 here</strong>
+    <span>Or drag & drop • single or multiple files</span>
+  </label>
   <input id="file" type="file" accept="image/*,video/mp4" multiple>
-  <button id="show" class="show" disabled>Result →</button>
-  <p id="status" role="status">You can select one or multiple photos.
-</p>
+  <div id="preview" class="preview" aria-live="polite"></div>
+  <div class="actions">
+    <button id="show" class="show" disabled>View memories <span>→</span></button>
+  </div>
+  <p id="status" role="status">You can select a single photo or multiple photos.</p>
+  <div class="note">♡ &nbsp; Your files stay only in your browser</div>
 </main>
 <script>
 (() => {
   const input = document.getElementById('file');
   const show = document.getElementById('show');
   const status = document.getElementById('status');
+  const dropzone = document.querySelector('.dropzone');
+  const preview = document.getElementById('preview');
   let selectedFiles = [];
+  let previewUrls = [];
+
+  const updatePreview = files => {
+    previewUrls.forEach(URL.revokeObjectURL);
+    previewUrls = [];
+    preview.innerHTML = '';
+    preview.classList.toggle('active', files.length > 0);
+    files.slice(0,6).forEach(file => {
+      const item = document.createElement('div');
+      item.className = 'preview-item';
+      if (file.type.startsWith('image/')) {
+        const url = URL.createObjectURL(file);
+        previewUrls.push(url);
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = file.name;
+        item.appendChild(img);
+      } else {
+        item.classList.add('video');
+        item.textContent = '▶';
+      }
+      preview.appendChild(item);
+    });
+    if (files.length > 6) {
+      const count = document.createElement('span');
+      count.className = 'preview-count';
+      count.textContent = `+${files.length-6}`;
+      preview.lastElementChild.appendChild(count);
+    }
+  };
+
+  const setFiles = files => {
+    selectedFiles = Array.from(files);
+    if (!selectedFiles.length) return;
+    const invalid = selectedFiles.some(file =>
+      !file.type.startsWith('image/') &&
+      !/\.(jpg|jpeg|png|webp|gif|bmp|avif|heic)$/i.test(file.name) &&
+      file.type !== 'video/mp4' && !/\.mp4$/i.test(file.name));
+    if (invalid) {
+      status.textContent = 'Please choose photos or MP4 files only.';
+      selectedFiles = [];
+      show.disabled = true;
+      updatePreview([]);
+      return;
+    }
+    show.disabled = false;
+    updatePreview(selectedFiles);
+    status.textContent = `${selectedFiles.length} ${selectedFiles.length === 1 ? 'memory' : 'memories'} ready — let the magic begin.`;
+  };
 
   const openDB = () => new Promise((resolve,reject) => {
     const request = indexedDB.open('saathMemory',1);
@@ -49,26 +126,29 @@
     request.onerror = () => reject(request.error);
   });
 
-  input.onchange = () => {
-    selectedFiles = Array.from(input.files);
-    if (!selectedFiles.length) return;
-    const invalid = selectedFiles.some(file =>
-      !file.type.startsWith('image/') &&
-      !/\.(jpg|jpeg|png|webp|gif|bmp|avif|heic)$/i.test(file.name) &&
-      file.type !== 'video/mp4' && !/\.mp4$/i.test(file.name));
-    if (invalid) {
-      status.textContent = 'Sirf photos ya MP4 files chuno.';
-      selectedFiles = [];
-      show.disabled = true;
-      return;
+  input.onchange = () => setFiles(input.files);
+  dropzone.addEventListener('keydown',event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      input.click();
     }
-    show.disabled = false;
-    status.textContent = `${selectedFiles.length} file${selectedFiles.length > 1 ? 's' : ''} ready — Memory dekho dabao.`;
-  };
+  });
+  ['dragenter','dragover'].forEach(type => dropzone.addEventListener(type,event => {
+    event.preventDefault();
+    dropzone.classList.add('dragging');
+  }));
+  ['dragleave','drop'].forEach(type => dropzone.addEventListener(type,event => {
+    event.preventDefault();
+    dropzone.classList.remove('dragging');
+  }));
+  dropzone.addEventListener('drop',event => {
+    event.preventDefault();
+    setFiles(event.dataTransfer.files);
+  });
 
   show.onclick = async () => {
     show.disabled = true;
-    status.textContent = 'Memory prepare ho rahi hai…';
+    status.textContent = 'Preparing your memories…';
     try {
       const db = await openDB();
       await new Promise((resolve,reject) => {
@@ -79,7 +159,7 @@
       });
       location.assign(new URL('display.html', location.href).href);
     } catch {
-      status.textContent = 'Browser storage available nahi hai. Naya browser try karo.';
+      status.textContent = 'Browser storage is unavailable. Please try a newer browser.';
       show.disabled = false;
     }
   };

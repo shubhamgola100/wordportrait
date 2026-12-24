@@ -48,6 +48,20 @@
   video{border-radius:22px}
   .stage canvas[hidden],.stage video[hidden]{display:none}
   .stage-note{position:absolute;left:26px;bottom:26px;padding:9px 13px;border-radius:999px;background:#fff9f5d9;color:#74545b;font-size:.72rem;backdrop-filter:blur(8px)}
+  .reply{width:min(680px,100%);margin:70px auto 0;padding:28px;border:1px solid #eddae0;border-radius:28px;background:#ffffffb8;box-shadow:0 20px 60px #70414c18;text-align:center;backdrop-filter:blur(12px)}
+  .reply h2{font:400 clamp(1.8rem,5vw,2.6rem)/1.1 Georgia,serif;margin:0 0 10px}
+  .reply p{margin:0 0 18px;color:var(--muted);font-size:.88rem}
+  .quick-replies{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+  .quick-replies button{padding:11px 12px;background:#fff7f8;border:1px solid #e8ccd2;color:#76575d;font-size:.82rem}
+  .quick-replies button:hover{background:#f9dde2;border-color:#d99aab}
+  .text-label{display:block;margin:0 0 8px;color:#705a60;font-size:.78rem;font-weight:700;text-align:left}
+  .reply textarea{width:100%;min-height:120px;padding:14px 16px;border:1px solid #e5cdd3;border-radius:18px;background:#fffaf8;color:var(--ink);font:inherit;resize:vertical}
+  .reply textarea:focus{outline:3px solid #f0a7b4;outline-offset:2px;border-color:#d98c9b}
+  .reply-actions{display:flex;gap:10px;justify-content:center;margin-top:14px}
+  .reply button{padding:12px 20px;border-radius:999px}
+  #replySend{background:#b84961;color:#fff;border-color:#b84961;font-weight:700}
+  #replyStatus{min-height:1.4em;margin:14px 0 0;color:#8a7075;font-size:.82rem}
+  @media(max-width:520px){.quick-replies{grid-template-columns:1fr}.reply{padding:24px 18px}}
   @media(max-width:780px){main{padding-top:18px}.tag{display:none}.hero{grid-template-columns:1fr}.copy{text-align:center}.lead{margin-inline:auto}.eyebrow{justify-content:center}.steps,.bar{justify-content:center}.stage-wrap{width:min(520px,100%);margin:auto}.stage{border-radius:24px}h1{font-size:clamp(3.2rem,15vw,5rem)}}
 </style>
 </head>
@@ -60,12 +74,12 @@
   <section class="hero">
     <div class="copy">
       <span class="eyebrow">Made with love</span>
-      <h1>Har lafz se<br><em>bani tum.</em></h1>
-      <p class="lead">Tumhari memory ab pyaar bhare lafzon mein jee uthi hai — 3D magic ke saath I Love You music.</p>
+      <h1>Every word<br><em>made for you.</em></h1>
+      <p class="lead">Your memories come alive through loving words — a 3D experience with I Love You music.</p>
       <div class="steps" aria-label="How it works">
-        <span class="step"><b>1</b> Memory open</span>
-        <span class="step"><b>2</b> Magic dekho</span>
-        <span class="step"><b>3</b> Video save karo</span>
+        <span class="step"><b>1</b> Memory loaded</span>
+        <span class="step"><b>2</b> Watch the magic</span>
+        <span class="step"><b>3</b> Save the video</span>
       </div>
       <div class="bar">
         <label id="fileLabel" class="upload" for="file" hidden>♡ &nbsp; Photos</label>
@@ -75,7 +89,7 @@
         <button id="rec" disabled>Save video</button>
       </div>
       <audio id="music" src="loveaudio.mp3" loop preload="auto" hidden aria-label="I love you music"></audio>
-      <p id="msg" role="status">Saaf chehre wali, achhi roshni wali photo sabse sundar dikhti hai.</p>
+      <p id="msg" role="status">A clear photo with good lighting looks the most beautiful.</p>
     </div>
     <div class="stage-wrap">
       <div class="stage">
@@ -84,6 +98,25 @@
         <span id="stageNote" class="stage-note">Move your cursor to explore</span>
       </div>
     </div>
+  </section>
+  <section class="reply" aria-labelledby="replyTitle">
+    <h2 id="replyTitle">Leave a reply</h2>
+    <p>Write a little message for this memory.</p>
+    <div class="quick-replies" aria-label="Quick reply options">
+      <button type="button" data-reply="I loved this! ❤️">I loved this! ❤️</button>
+      <button type="button" data-reply="This is so beautiful! ✨">This is so beautiful! ✨</button>
+      <button type="button" data-reply="Made me smile 😊">Made me smile 😊</button>
+      <button type="button" data-reply="This is the sweetest surprise — I love you ❤️">This is the sweetest surprise — I love you ❤️</button>
+      <button type="button" data-reply="Every word feels like love. You made my heart smile 💕">Every word feels like love. You made my heart smile 💕</button>
+      <button type="button" data-reply="You turned my memories into magic. I love you forever 🌹">You turned my memories into magic. I love you forever 🌹</button>
+    </div>
+    <label class="text-label" for="replyText">Or write your own message</label>
+    <textarea id="replyText" maxlength="500" placeholder="Write your reply..." aria-label="Reply message"></textarea>
+    <div class="reply-actions">
+      <button id="replySend" type="button">Send reply</button>
+      <button id="replyClear" type="button">Clear</button>
+    </div>
+    <p id="replyStatus" role="status"></p>
   </section>
 </main>
 <script>
@@ -107,7 +140,7 @@ const playMusic = () => {
   };
   const onError = () => {
     music.muted = false;
-    $('msg').textContent = 'Music start nahi hua — page par ek baar tap karo.';
+    $('msg').textContent = 'Music did not start — tap anywhere on the page once.';
     const retry = () => {
       music.muted = true;
       const retryPromise = music.play();
@@ -174,10 +207,10 @@ if (!gl) {
       mediaVideo.hidden = false; cv.hidden = true;
       mediaVideo.load();
       mediaVideo.play().catch(() => {
-        $('msg').textContent = 'MP4 ready hai — play button dabao.';
+        $('msg').textContent = 'MP4 is ready — press the play button.';
       });
-      $('stageNote').textContent = 'MP4 preview • controls use karo';
-      $('msg').textContent = 'MP4 upload ho gaya.';
+      $('stageNote').textContent = 'MP4 preview • use the controls';
+      $('msg').textContent = 'MP4 uploaded successfully.';
       $('replay').disabled = false; $('tone').disabled = true; $('rec').disabled = true;
       ev.target.value = '';
       return;
@@ -204,7 +237,7 @@ if (!gl) {
     photos = loaded.filter(r => r.img).map(r => r.img);
     photoIndex = 0;
     if (!photos.length) {
-      $('msg').textContent = 'Photo khul nahi payi. JPG ya PNG chuno.';
+      $('msg').textContent = 'The photo could not open. Please choose a JPG or PNG.';
       return;
     }
     if (videoUrl) {
@@ -217,14 +250,14 @@ if (!gl) {
     $('replay').disabled = false; $('tone').disabled = false;
     $('stageNote').textContent = photos.length > 1 ? 'Photo slideshow • 4 sec per photo' : 'Photo preview';
     $('msg').textContent = photos.length > 1
-      ? `${photos.length} photos ka slideshow ready hai.`
-      : '3D support nahi hai, lekin photo beautifully open ho jayegi.';
+      ? `${photos.length}-photo slideshow is ready.`
+      : '3D is not supported, but your photo will open in a beautiful preview.';
   };
   $('replay').onclick = () => {
     if (!mediaVideo.hidden) {
       mediaVideo.currentTime = 0;
       mediaVideo.play().catch(() => {
-        $('msg').textContent = 'MP4 ready hai — play button dabao.';
+        $('msg').textContent = 'MP4 is ready — press the play button.';
       });
     } else {
       photoIndex = 0; render(); startSlideshow();
@@ -234,7 +267,7 @@ if (!gl) {
     sepia = !sepia; render();
     $('tone').textContent = sepia ? 'Original colors' : 'Sepia tone';
   };
-  $('msg').textContent = 'Older browser mode: photo simple, beautiful preview mein dikhegi.';
+  $('msg').textContent = 'Older browser mode: a simple, beautiful photo preview is shown.';
   return;
 }
 
@@ -418,10 +451,10 @@ $('file').onchange = async ev => {
     mediaVideo.src = videoUrl; mediaVideo.hidden = false; cv.hidden = true;
     mediaVideo.load();
     mediaVideo.play().catch(() => {
-      $('msg').textContent = 'MP4 ready hai — play button dabao.';
+      $('msg').textContent = 'MP4 is ready — press the play button.';
     });
-    $('stageNote').textContent = 'MP4 preview • controls use karo';
-    $('msg').textContent = 'MP4 upload ho gaya.';
+    $('stageNote').textContent = 'MP4 preview • use the controls';
+    $('msg').textContent = 'MP4 uploaded successfully.';
     $('replay').disabled = false; $('tone').disabled = true; $('rec').disabled = true;
     ev.target.value = '';
     return;
@@ -439,7 +472,7 @@ $('file').onchange = async ev => {
   const valid = loaded.filter(r => r.frame).map(r => r.frame);
   const failed = loaded.length-valid.length;
   if (!valid.length) {
-    $('msg').textContent = 'Photo khul nahi payi. JPG ya PNG chuno.';
+    $('msg').textContent = 'The photo could not open. Please choose a JPG or PNG.';
     return;
   }
   if (videoUrl) {
@@ -452,8 +485,8 @@ $('file').onchange = async ev => {
   for (const id of ['replay','tone','rec']) $(id).disabled = false;
   $('stageNote').textContent = mediaFrames.length > 1 ? 'Photo slideshow • 4 sec per photo' : 'Move your cursor to explore';
   $('msg').textContent = failed
-    ? `${valid.length} photos ready; ${failed} photo load nahi hui.`
-    : mediaFrames.length > 1 ? `${mediaFrames.length} photos ka slideshow ready hai.` : 'Photo ready hai.';
+    ? `${valid.length} photos ready; ${failed} photo${failed === 1 ? '' : 's'} failed to load.`
+    : mediaFrames.length > 1 ? `${mediaFrames.length}-photo slideshow is ready.` : 'Your photo is ready.';
   ev.target.value = '';
 };
 
@@ -501,7 +534,7 @@ $('replay').onclick = () => {
   if (!mediaVideo.hidden) {
     mediaVideo.currentTime = 0;
     mediaVideo.play().catch(() => {
-      $('msg').textContent = 'MP4 ready hai — play button dabao.';
+      $('msg').textContent = 'MP4 is ready — press the play button.';
     });
   } else {
     activeFrame = -1;
@@ -510,7 +543,7 @@ $('replay').onclick = () => {
 };
 $('tone').onclick = () => { color = 1-color; $('tone').textContent = color ? 'Sepia tone' : 'Original colors'; };
 $('rec').onclick = async () => {
-  if (!window.MediaRecorder || !cv.captureStream) { $('msg').textContent = 'Is browser mein recording nahi hoti. Screen recording use karo.'; return; }
+  if (!window.MediaRecorder || !cv.captureStream) { $('msg').textContent = 'Recording is unavailable in this browser. Please use screen recording.'; return; }
   const chunks = [];
   let stream = cv.captureStream(30), musicAdded = false;
   if (music.src) {
@@ -523,10 +556,10 @@ $('rec').onclick = async () => {
         musicAdded = true;
       }
     } catch {
-      $('msg').textContent = 'Music recording support nahi hai — video bina music save hoga.';
+      $('msg').textContent = 'Music recording is unsupported — the video will be saved without music.';
     }
     if (playPromise && playPromise.catch) playPromise.catch(() => {
-      $('msg').textContent = 'Music play nahi hua — video bina music save hoga.';
+      $('msg').textContent = 'Music could not play — the video will be saved without music.';
     });
   }
   const mp4Supported = MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported('video/mp4');
@@ -537,7 +570,7 @@ $('rec').onclick = async () => {
   try {
     rec = new MediaRecorder(stream, options);
   } catch {
-    $('msg').textContent = 'Is browser mein ye video format record nahi hota.';
+    $('msg').textContent = 'This video format cannot be recorded in this browser.';
     return;
   }
   rec.ondataavailable = ev => chunks.push(ev.data);
@@ -546,11 +579,71 @@ $('rec').onclick = async () => {
     a.href = URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));
     a.download = 'pyaar.' + (rec.mimeType.includes('mp4') ? 'mp4' : 'webm'); a.click();
     if (musicAdded) music.pause();
-    recorder = null; $('rec').disabled = false; $('msg').textContent = 'Video save ho gaya.';
+    recorder = null; $('rec').disabled = false; $('msg').textContent = 'Your video has been saved.';
   };
   recorder = rec; start = performance.now(); rec.start();
-  $('rec').disabled = true; $('msg').textContent = 'Record ho raha hai, about 19 seconds…';
+  $('rec').disabled = true; $('msg').textContent = 'Recording — about 19 seconds…';
 };
+})();
+</script>
+<script>
+(() => {
+  const text = document.getElementById('replyText');
+  const send = document.getElementById('replySend');
+  const clear = document.getElementById('replyClear');
+  const status = document.getElementById('replyStatus');
+  const quickReplies = document.querySelectorAll('.quick-replies button');
+
+  try {
+    text.value = localStorage.getItem('saathReply') || '';
+  } catch {
+    status.textContent = 'Replies cannot be saved in this browser.';
+  }
+
+  const openWhatsApp = reply => {
+    try {
+      localStorage.setItem('saathReply',reply);
+      status.textContent = 'Opening WhatsApp…';
+    } catch {
+      status.textContent = 'Opening WhatsApp…';
+    }
+    const whatsappUrl = `https://wa.me/919990418372?text=${encodeURIComponent(reply)}`;
+    const whatsappWindow = window.open(whatsappUrl,'_blank');
+    if (whatsappWindow) {
+      whatsappWindow.opener = null;
+    } else {
+      location.href = whatsappUrl;
+    }
+  };
+
+  send.onclick = () => {
+    const reply = text.value.trim();
+    if (!reply) {
+      status.textContent = 'Please write a reply first.';
+      text.focus();
+      return;
+    }
+    openWhatsApp(reply);
+  };
+
+  quickReplies.forEach(button => {
+    button.onclick = () => {
+      const reply = button.dataset.reply;
+      text.value = reply;
+      openWhatsApp(reply);
+    };
+  });
+
+  clear.onclick = () => {
+    text.value = '';
+    try {
+      localStorage.removeItem('saathReply');
+      status.textContent = 'Reply cleared.';
+    } catch {
+      status.textContent = 'Reply cleared for this page.';
+    }
+    text.focus();
+  };
 })();
 </script>
 <script>
@@ -560,23 +653,23 @@ $('rec').onclick = async () => {
   const request = indexedDB.open('saathMemory',1);
   request.onupgradeneeded = () => request.result.createObjectStore('media');
   request.onerror = () => {
-    status.textContent = 'Memory load nahi hui. Upload page par dobara try karo.';
+    status.textContent = 'Memory could not load. Please return to the upload page.';
   };
   request.onsuccess = () => {
     const tx = request.result.transaction('media','readonly');
     const get = tx.objectStore('media').get('current');
     get.onerror = () => {
-      status.textContent = 'Memory load nahi hui. Upload page par dobara try karo.';
+      status.textContent = 'Memory could not load. Please return to the upload page.';
     };
     get.onsuccess = () => {
       const files = get.result;
       if (!Array.isArray(files) || !files.length) {
-        status.textContent = 'Koi memory nahi mili. Upload page par photo chuno.';
+        status.textContent = 'No memory was found. Please choose a photo on the upload page.';
         return;
       }
       const handler = input.onchange;
       if (typeof handler !== 'function') {
-        status.textContent = 'Display page ready nahi hui. Dobara try karo.';
+        status.textContent = 'The display page is not ready. Please try again.';
         return;
       }
       handler({target:{files,value:''}});
